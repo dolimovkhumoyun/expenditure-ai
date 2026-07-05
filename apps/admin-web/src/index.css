@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Operator console design system — "industrial terminal fintech".
+ * Near-black surfaces, one chartreuse signal accent, tabular mono numerics, faint grid + grain texture.
+ */
+:root {
+  --bg: #0b0c0f;
+  --surface: #14161b;
+  --surface-2: #1b1e25;
+  --border: #262a32;
+  --text: #e7e9ee;
+  --text-dim: #969ca8;
+  --text-faint: #5c626e;
+  --accent: #d4ff42;
+  --accent-dim: #97b52f;
+  --danger: #ff5f56;
+  --warn: #ffb84d;
+  --ok: #57d98a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Faint blueprint grid + a top vignette so the shell has atmosphere, not a flat fill. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 120% 80% at 50% -10%, #000 40%, transparent 100%);
+}
+
+::selection {
+  background: var(--accent);
+  color: #0b0c0f;
+}
+
+/* Slim, dark scrollbars to match the console. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2f38;
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3f4a;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-surface shadow-panel;
+  }
+  .label-eyebrow {
+    @apply font-mono text-2xs uppercase tracking-[0.18em] text-faint;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] transition-colors disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-[#0b0c0f] hover:bg-[#e2ff6b];
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-transparent text-dim hover:border-[#3a3f4a] hover:text-ink;
+  }
+  .btn-danger {
+    @apply btn border border-[#4a2b2b] bg-transparent text-danger hover:bg-[#2a1616];
+  }
+  .field {
+    @apply w-full rounded-md border border-line bg-[#0f1115] px-3 py-2 font-mono text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-accent-dim;
+  }
+  .row-hover {
+    @apply transition-colors hover:bg-surface-2;
+  }
+}

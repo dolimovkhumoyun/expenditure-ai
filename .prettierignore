@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+pnpm-lock.yaml
+packages/db/src/generated
+**/.prisma
+.prisma-cache
+
+# Pre-existing project docs — not ours to reformat
+docs
+*.md

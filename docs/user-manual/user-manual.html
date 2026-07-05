@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Family Budget Bot — User Manual</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #1e2a38;
+    --muted: #6b7a8c;
+    --brand: #2481cc;      /* telegram blue */
+    --brand-dark: #175e99;
+    --green: #22a06b;
+    --amber: #d97706;
+    --bg-soft: #f2f7fb;
+    --line: #dde6ee;
+  }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm 18mm 16mm;
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- cover ---------- */
+  .cover {
+    background: linear-gradient(160deg, #1c93e3 0%, #2481cc 55%, #175e99 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .cover .logo {
+    width: 130px; height: 130px; border-radius: 34px;
+    background: #ffffff22;
+    border: 3px solid #ffffff55;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px; margin-bottom: 34px;
+  }
+  .cover h1 { font-size: 40px; letter-spacing: -0.5px; margin-bottom: 14px; }
+  .cover .sub { font-size: 18px; opacity: .92; max-width: 420px; margin-bottom: 40px; }
+  .cover .langs { display: flex; gap: 10px; }
+  .cover .langs span {
+    background: #ffffff22; border: 1px solid #ffffff44;
+    padding: 6px 16px; border-radius: 20px; font-size: 14px;
+  }
+  .cover .foot { position: absolute; bottom: 16mm; font-size: 12px; opacity: .75; }
+
+  /* ---------- common ---------- */
+  h2 {
+    font-size: 23px; margin-bottom: 4px; color: var(--brand-dark);
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .n {
+    width: 34px; height: 34px; border-radius: 50%; flex: 0 0 34px;
+    background: var(--brand); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .lead { color: var(--muted); margin-bottom: 18px; font-size: 14px; }
+  .section { margin-bottom: 26px; }
+  .pageno {
+    position: absolute; bottom: 8mm; right: 18mm;
+    font-size: 11px; color: var(--muted);
+  }
+  .brandfoot {
+    position: absolute; bottom: 8mm; left: 18mm;
+    font-size: 11px; color: var(--muted);
+  }
+
+  /* ---------- step cards ---------- */
+  .steps { display: flex; gap: 12px; margin: 16px 0; }
+  .step {
+    flex: 1; background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 14px; text-align: center;
+  }
+  .step .big { font-size: 34px; margin-bottom: 8px; }
+  .step b { display: block; margin-bottom: 4px; font-size: 14px; }
+  .step small { color: var(--muted); font-size: 12px; line-height: 1.4; display: block; }
+
+  /* ---------- telegram chat mockup ---------- */
+  .chat {
+    background: #e7ebf0;
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--line);
+    max-width: 340px;
+  }
+  .chat .title {
+    text-align: center; font-size: 11px; color: var(--muted);
+    margin-bottom: 10px; font-weight: 600;
+  }
+  .bubble {
+    max-width: 85%; padding: 8px 12px; border-radius: 14px;
+    margin-bottom: 8px; font-size: 13px; position: relative;
+    box-shadow: 0 1px 1px rgba(0,0,0,.06);
+  }
+  .me { background: #d2f0c8; margin-left: auto; border-bottom-right-radius: 4px; }
+  .bot { background: #ffffff; margin-right: auto; border-bottom-left-radius: 4px; }
+  .bubble .who { font-size: 10.5px; font-weight: 700; color: var(--brand); margin-bottom: 2px; }
+  .btnrow { display: flex; gap: 6px; margin: -2px 0 10px; max-width: 85%; }
+  .tgbtn {
+    flex: 1; text-align: center; background: #ffffffd9;
+    border: 1px solid #c9d4de; border-radius: 8px;
+    padding: 5px 4px; font-size: 12px; color: var(--brand-dark); font-weight: 600;
+  }
+  .chatnote { font-size: 11.5px; color: var(--muted); margin-top: 8px; max-width: 340px; }
+
+  .duo { display: flex; gap: 20px; align-items: flex-start; }
+  .duo > div { flex: 1; }
+
+  /* ---------- three ways cards ---------- */
+  .ways { display: flex; gap: 12px; margin: 14px 0 6px; }
+  .way {
+    flex: 1; border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 14px; background: #fff;
+  }
+  .way .icon {
+    width: 44px; height: 44px; border-radius: 12px; font-size: 22px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+  }
+  .way.t .icon { background: #e3f2fd; }
+  .way.v .icon { background: #ede7f6; }
+  .way.p .icon { background: #fff3e0; }
+  .way b { font-size: 14px; display: block; margin-bottom: 4px; }
+  .way small { color: var(--muted); font-size: 12px; display: block; line-height: 1.45; }
+  .way .ex {
+    margin-top: 8px; background: var(--bg-soft); border-radius: 8px;
+    padding: 6px 8px; font-size: 12px; font-family: inherit; color: var(--ink);
+  }
+
+  /* ---------- tables ---------- */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; background: var(--brand); color: #fff;
+    padding: 8px 12px; font-size: 12.5px;
+  }
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg-soft); }
+  code, .cmd {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 5px; padding: 1px 6px; font-size: 12px; white-space: nowrap;
+  }
+  .center { text-align: center; }
+  .good { color: var(--green); font-weight: 700; }
+
+  /* ---------- callouts ---------- */
+  .tip {
+    display: flex; gap: 10px; background: #f0faf4; border: 1px solid #bfe6cf;
+    border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 13px;
+  }
+  .tip.warn { background: #fff8ec; border-color: #f0dcb2; }
+  .tip .emoji { font-size: 18px; line-height: 1.2; }
+
+  .pill {
+    display: inline-block; background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 16px; padding: 3px 12px; font-size: 12px; margin: 2px 4px 2px 0;
+  }
+
+  svg { display: block; }
+  .figcap { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="page cover">
+  <div class="logo">💰</div>
+  <h1>Family Budget Bot</h1>
+  <div class="sub">Track your family's spending right in Telegram — just write, speak, or snap a photo.</div>
+  <div class="langs"><span>🇺🇿 O'zbekcha</span><span>🇷🇺 Русский</span><span>🇬🇧 English</span></div>
+  <div class="foot">User Manual · July 2026</div>
+</div>
+
+<!-- ================= PAGE 1: GETTING STARTED ================= -->
+<div class="page">
+  <div class="section">
+    <h2><span class="n">1</span> Getting started</h2>
+    <p class="lead">Setup takes about a minute and only needs to be done once per group.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="big">➕</div>
+        <b>Add the bot</b>
+        <small>Add the bot to your family group chat (or open a private chat and press <b>Start</b>).</small>
+      </div>
+      <div class="step">
+        <div class="big">⚙️</div>
+        <b>Pick your settings</b>
+        <small>The bot greets you with buttons — choose your <b>language</b>, <b>currency</b> and <b>timezone</b>.</small>
+      </div>
+      <div class="step">
+        <div class="big">✅</div>
+        <b>Done!</b>
+        <small>Start writing expenses. Everyone in the group can log and ask questions.</small>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="emoji">💡</span>
+      <span>Change settings anytime with <code>/settings</code>. Only the group owner or an admin can change them.</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="n">2</span> Log expenses — three ways</h2>
+    <p class="lead">Use whichever is easiest in the moment. The result is always the same: a saved expense.</p>
+    <div class="ways">
+      <div class="way t">
+        <div class="icon">💬</div>
+        <b>Type it</b>
+        <small>Write what you spent in plain words — any language, any style.</small>
+        <div class="ex">taxi 25000</div>
+        <div class="ex">50к продукты</div>
+        <div class="ex">kofe 120 ming</div>
+      </div>
+      <div class="way v">
+        <div class="icon">🎤</div>
+        <b>Say it</b>
+        <small>Send a voice note (up to 2 minutes). The bot transcribes and logs it.</small>
+        <div class="ex">🎙 "Bugun bozorga 200 ming sarfladim"</div>
+      </div>
+      <div class="way p">
+        <div class="icon">📸</div>
+        <b>Snap it</b>
+        <small>Photograph a receipt. The bot reads the total and the shop automatically.</small>
+        <div class="ex">🧾 photo of a receipt<br>(a caption helps but isn't required)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 style="font-size:19px"><span class="n" style="width:28px;height:28px;flex-basis:28px;font-size:14px">→</span> What happens next</h2>
+    <svg viewBox="0 0 760 120" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 z" fill="#8fa6ba"/>
+        </marker>
+      </defs>
+      <g font-family="-apple-system, Segoe UI, Arial" font-size="13">
+        <rect x="10" y="30" width="160" height="60" rx="14" fill="#e3f2fd" stroke="#a9cdea"/>
+        <text x="90" y="55" text-anchor="middle" font-size="20">💬 🎤 📸</text>
+        <text x="90" y="76" text-anchor="middle" fill="#1e2a38">You send a message</text>
+
+        <line x1="175" y1="60" x2="215" y2="60" stroke="#8fa6ba" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="220" y="30" width="160" height="60" rx="14" fill="#ede7f6" stroke="#c3b5e3"/>
+        <text x="300" y="55" text-anchor="middle" font-size="20">🤖</text>
+        <text x="300" y="76" text-anchor="middle" fill="#1e2a38">Bot understands it</text>
+
+        <line x1="385" y1="60" x2="425" y2="60" stroke="#8fa6ba" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="430" y="30" width="160" height="60" rx="14" fill="#f0faf4" stroke="#a8dcbd"/>
+        <text x="510" y="55" text-anchor="middle" font-size="20">💾</text>
+        <text x="510" y="76" text-anchor="middle" fill="#1e2a38">Expense is saved</text>
+
+        <line x1="595" y1="60" x2="635" y2="60" stroke="#8fa6ba" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="640" y="30" width="110" height="60" rx="14" fill="#fff3e0" stroke="#ecd0a3"/>
+        <text x="695" y="55" text-anchor="middle" font-size="20">✅</text>
+        <text x="695" y="76" text-anchor="middle" fill="#1e2a38">You get a reply</text>
+      </g>
+    </svg>
+    <div class="tip warn">
+      <span class="emoji">🤫</span>
+      <span><b>The bot stays quiet.</b> Ordinary chat messages ("ok", "see you at 7") are simply ignored — no replies, no noise. It only responds to expenses, questions and commands.</span>
+    </div>
+  </div>
+  <div class="brandfoot">Family Budget Bot — User Manual</div>
+  <div class="pageno">1</div>
+</div>
+
+<!-- ================= PAGE 2: CONFIRMATIONS & FIXING ================= -->
+<div class="page">
+  <div class="section">
+    <h2><span class="n">3</span> Confirmations &amp; fixing mistakes</h2>
+    <p class="lead">Every saved expense gets a short confirmation with two buttons under it.</p>
+    <div class="duo">
+      <div>
+        <div class="chat">
+          <div class="title">Family Budget 👨‍👩‍👧</div>
+          <div class="bubble me">taxi 25 ming</div>
+          <div class="bubble bot"><div class="who">Budget Bot</div>✅ 25,000 UZS · 🚕 Transport · taxi</div>
+          <div class="btnrow"><div class="tgbtn">✏️ Fix</div><div class="tgbtn">🗑 Delete</div></div>
+          <div class="bubble me" style="opacity:.85">🎤 voice note (0:07)</div>
+          <div class="bubble bot"><div class="who">Budget Bot</div>✅ 200,000 UZS · 🛒 Groceries · bozor</div>
+          <div class="btnrow"><div class="tgbtn">✏️ Fix</div><div class="tgbtn">🗑 Delete</div></div>
+        </div>
+        <div class="figcap">A typical day in the group chat</div>
+      </div>
+      <div>
+        <p style="margin-bottom:10px"><b>✏️ Fix</b> — tap it, then <b>reply</b> to the bot's prompt with what's wrong, in your own words:</p>
+        <div class="pill">"it was 35 000, not 25 000"</div>
+        <div class="pill">"category: food"</div>
+        <div class="pill">"это было вчера"</div>
+        <p style="margin:14px 0 10px"><b>🗑 Delete</b> — removes the expense instantly.</p>
+        <p style="margin-bottom:10px"><b><code>/undo</code></b> — deletes <i>your</i> most recent expense. Handy when you notice a mistake a moment later.</p>
+        <div class="tip">
+          <span class="emoji">🔒</span>
+          <span>Nothing is ever lost by accident — a wrong tap can always be re-logged with one message.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="n">4</span> When the bot isn't sure</h2>
+    <p class="lead">If a message is ambiguous, the bot asks before saving — nothing is stored without your OK.</p>
+    <div class="duo">
+      <div>
+        <div class="chat">
+          <div class="title">Family Budget 👨‍👩‍👧</div>
+          <div class="bubble me">bought some stuff 100</div>
+          <div class="bubble bot"><div class="who">Budget Bot</div>❓ 100 UZS · 🛍 Shopping · stuff — is this right?</div>
+          <div class="btnrow"><div class="tgbtn">✅ Confirm</div><div class="tgbtn">✏️ Edit</div><div class="tgbtn">❌ Discard</div></div>
+        </div>
+      </div>
+      <div>
+        <p><b>✅ Confirm</b> — save it as shown.</p>
+        <p style="margin-top:8px"><b>✏️ Edit</b> — reply with the correction ("100 thousand, groceries").</p>
+        <p style="margin-top:8px"><b>❌ Discard</b> — forget it, nothing is saved.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="n">5</span> Writing amounts — all of these work</h2>
+    <table>
+      <tr><th>You write</th><th>Bot understands</th></tr>
+      <tr><td><code>25000</code> or <code>25 000</code></td><td>25,000</td></tr>
+      <tr><td><code>120 ming</code> (Uzbek)</td><td>120,000</td></tr>
+      <tr><td><code>50к</code> / <code>50k</code></td><td>50,000</td></tr>
+      <tr><td><code>1.5 млн</code> / <code>1.5 mln</code></td><td>1,500,000</td></tr>
+      <tr><td><code>kecha</code> / <code>вчера</code> / <code>yesterday</code></td><td>yesterday's date, in <b>your</b> timezone</td></tr>
+    </table>
+    <div class="tip">
+      <span class="emoji">🌍</span>
+      <span>Mix languages freely — <i>"50к продукты kecha"</i> is perfectly fine.</span>
+    </div>
+  </div>
+  <div class="brandfoot">Family Budget Bot — User Manual</div>
+  <div class="pageno">2</div>
+</div>
+
+<!-- ================= PAGE 3: QUESTIONS & COMMANDS ================= -->
+<div class="page">
+  <div class="section">
+    <h2><span class="n">6</span> Ask about your spending</h2>
+    <p class="lead">The bot answers questions about your data, in the language you ask. Three ways to ask:</p>
+    <div class="duo">
+      <div>
+        <div class="chat">
+          <div class="title">Family Budget 👨‍👩‍👧</div>
+          <div class="bubble me">/ask how much on food this month?</div>
+          <div class="bubble bot"><div class="who">Budget Bot</div>🛒 Groceries this month: <b>2,450,000 UZS</b> across 18 purchases. Biggest: 420,000 on Jul 2.</div>
+          <div class="bubble me">Сколько на такси на этой неделе?</div>
+          <div class="bubble bot"><div class="who">Budget Bot</div>🚕 На такси за неделю: <b>180,000 UZS</b> (6 поездок).</div>
+        </div>
+      </div>
+      <div>
+        <p><span class="pill">1</span> <code>/ask</code> + your question</p>
+        <p style="margin-top:8px"><span class="pill">2</span> <b>@mention</b> the bot with a question</p>
+        <p style="margin-top:8px"><span class="pill">3</span> <b>Reply</b> to any of the bot's messages</p>
+        <div class="tip" style="margin-top:14px">
+          <span class="emoji">📊</span>
+          <span>For a quick overview without typing a question, use <code>/week</code> or <code>/month</code> — instant spending summaries by category.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="n">7</span> All commands</h2>
+    <table>
+      <tr><th style="width:130px">Command</th><th>What it does</th></tr>
+      <tr><td><code>/start</code></td><td>First-time setup / welcome message</td></tr>
+      <tr><td><code>/settings</code></td><td>Change language, currency, timezone <i>(owner/admin only)</i></td></tr>
+      <tr><td><code>/week</code></td><td>This week's spending summary</td></tr>
+      <tr><td><code>/month</code></td><td>This month's spending summary</td></tr>
+      <tr><td><code>/ask &lt;question&gt;</code></td><td>Ask anything about your spending</td></tr>
+      <tr><td><code>/undo</code></td><td>Delete your most recent expense</td></tr>
+      <tr><td><code>/support &lt;message&gt;</code></td><td>Send a message to the support team</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="n">8</span> Free &amp; Pro plans</h2>
+    <p class="lead">Limits are per group, per month. The free plan is plenty for most families.</p>
+    <table>
+      <tr><th>Each month you get…</th><th class="center" style="width:120px">Free</th><th class="center" style="width:150px">⭐ Pro</th></tr>
+      <tr><td>💬 Logged expenses</td><td class="center">300</td><td class="center good">Unlimited</td></tr>
+      <tr><td>🎤 Voice minutes</td><td class="center">30</td><td class="center good">300</td></tr>
+      <tr><td>📸 Receipt photos</td><td class="center">30</td><td class="center good">300</td></tr>
+      <tr><td>❓ Questions</td><td class="center">50</td><td class="center good">500</td></tr>
+    </table>
+    <div class="tip" style="margin-top:12px">
+      <span class="emoji">⭐</span>
+      <span>Pro costs <b>150 Telegram Stars for 30 days</b>, paid right inside Telegram — no cards, no external sites. When you reach a free limit, the bot politely tells you once and shows the upgrade button.</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 style="font-size:19px"><span class="n" style="width:28px;height:28px;flex-basis:28px;font-size:14px">?</span> Quick FAQ</h2>
+    <table>
+      <tr><td style="width:45%"><b>The bot didn't react to my message.</b></td><td>That's by design — it only replies to expenses, questions and commands. If an expense was missed, rephrase with a clear amount.</td></tr>
+      <tr><td><b>Can everyone in the group log expenses?</b></td><td>Yes — every member can log and ask. Only owners/admins can change settings.</td></tr>
+      <tr><td><b>Is my data private?</b></td><td>Each group's data is fully separate and only visible inside that group.</td></tr>
+      <tr><td><b>My voice note was rejected.</b></td><td>Voice notes are capped at 2 minutes — split longer ones.</td></tr>
+    </table>
+  </div>
+  <div class="brandfoot">Family Budget Bot — User Manual</div>
+  <div class="pageno">3</div>
+</div>
+
+</body>
+</html>

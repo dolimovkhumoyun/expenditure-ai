@@ -1,0 +1,31 @@
+{
+  "name": "@budget/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "XDG_CACHE_HOME=\"${INIT_CWD:-$PWD}/.prisma-cache\" prisma studio",
+    "db:seed": "prisma db seed",
+    "admin:create": "tsx src/scripts/create-admin.ts",
+    "postinstall": "prisma generate"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@budget/shared": "workspace:*",
+    "@prisma/client": "^6.2.1",
+    "argon2": "^0.41.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "prisma": "^6.2.1",
+    "qrcode": "^1.5.4"
+  }
+}

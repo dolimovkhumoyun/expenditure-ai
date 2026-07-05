@@ -1,0 +1,53 @@
+{
+  "name": "family-budget-bot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "docker compose up -d && pnpm --parallel --filter @budget/server --filter @budget/worker --filter @budget/admin-web dev",
+    "build": "pnpm -r typecheck && pnpm --filter @budget/admin-web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "eval": "tsx scripts/eval.ts",
+    "eval:receipts": "tsx scripts/eval-receipts.ts",
+    "queue:ui": "tsx --env-file-if-exists=.env scripts/queue-ui.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prisma:generate": "pnpm --filter @budget/db prisma:generate",
+    "prisma:migrate": "pnpm --filter @budget/db prisma:migrate",
+    "prisma:studio": "pnpm --filter @budget/db prisma:studio",
+    "db:seed": "pnpm --filter @budget/db db:seed",
+    "admin:create": "pnpm --filter @budget/db admin:create",
+    "studio:dev": "pnpm --filter @budget/studio dev"
+  },
+  "pnpm": {
+    "overrides": {
+      "ioredis": "5.11.1"
+    }
+  },
+  "devDependencies": {
+    "@budget/db": "workspace:*",
+    "@budget/shared": "workspace:*",
+    "@bull-board/api": "^8.1.0",
+    "@bull-board/express": "^8.1.0",
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.1",
+    "argon2": "^0.41.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.5",
+    "bullmq": "^5.34.6",
+    "eslint": "^9.17.0",
+    "express": "^5.2.1",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.19.1",
+    "vitest": "^2.1.8"
+  }
+}

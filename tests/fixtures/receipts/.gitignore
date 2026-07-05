@@ -1,0 +1,6 @@
+# Real receipt photos are local-only (privacy). Keep the manifest + docs tracked.
+*.jpg
+*.jpeg
+*.png
+*.webp
+!.gitignore
